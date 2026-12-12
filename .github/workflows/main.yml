@@ -1,0 +1,20 @@
+name: Build and Push Docker Image
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Login to DockerHub
+        uses: docker/logic-action@v3
+        with:
+          username: ${{ SECRETS.DOCKER_USERNAME }}
+          password: ${{ SECRETS.DOCKER_PASSWORD }}
+      - name: Build and push docker image
+        uses: docker/build-push-action@v5
+        with:
+          push: true
+          tags: ${{ SECRETS.DOCKER_USERNAME }}/myapp:latest
